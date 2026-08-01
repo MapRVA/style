@@ -1,12 +1,12 @@
 export const waterwayTunnel = () => ({
   id: "waterway-tunnel",
   type: "line",
-  source: "openmaptiles",
-  "source-layer": "waterway",
+  source: "sourdough",
+  "source-layer": "waterways",
   filter: [
     "all",
     ["==", ["geometry-type"], "LineString"],
-    ["==", ["get", "brunnel"], "tunnel"],
+    ["==", ["get", "tunnel"], "yes"],
   ],
   layout: {
     visibility: "visible",
@@ -22,13 +22,14 @@ export const waterwayTunnel = () => ({
 export const waterway = () => ({
   id: "waterway",
   type: "line",
-  source: "openmaptiles",
-  "source-layer": "waterway",
+  source: "sourdough",
+  "source-layer": "waterways",
   filter: [
     "all",
     ["==", ["geometry-type"], "LineString"],
-    ["match", ["get", "brunnel"], ["bridge", "tunnel"], false, true],
-    ["!=", ["get", "intermittent"], 1],
+    ["!=", ["get", "tunnel"], "yes"],
+    ["!=", ["get", "bridge"], "yes"],
+    ["!=", ["get", "intermittent"], "yes"],
   ],
   layout: {
     visibility: "visible",
@@ -42,13 +43,14 @@ export const waterway = () => ({
 export const waterwayIntermittent = () => ({
   id: "waterway_intermittent",
   type: "line",
-  source: "openmaptiles",
-  "source-layer": "waterway",
+  source: "sourdough",
+  "source-layer": "waterways",
   filter: [
     "all",
     ["==", ["geometry-type"], "LineString"],
-    ["match", ["get", "brunnel"], ["bridge", "tunnel"], false, true],
-    ["==", ["get", "intermittent"], 1],
+    ["!=", ["get", "tunnel"], "yes"],
+    ["!=", ["get", "bridge"], "yes"],
+    ["==", ["get", "intermittent"], "yes"],
   ],
   layout: {
     visibility: "visible",
@@ -63,12 +65,12 @@ export const waterwayIntermittent = () => ({
 export const waterwayBridgeCase = () => ({
   id: "waterway-bridge-case",
   type: "line",
-  source: "openmaptiles",
-  "source-layer": "waterway",
+  source: "sourdough",
+  "source-layer": "waterways",
   filter: [
     "all",
     ["==", ["geometry-type"], "LineString"],
-    ["==", ["get", "brunnel"], "bridge"],
+    ["==", ["get", "bridge"], "yes"],
   ],
   layout: {
     "line-cap": "butt",
@@ -99,12 +101,12 @@ export const waterwayBridgeCase = () => ({
 export const waterwayBridge = () => ({
   id: "waterway-bridge",
   type: "line",
-  source: "openmaptiles",
-  "source-layer": "waterway",
+  source: "sourdough",
+  "source-layer": "waterways",
   filter: [
     "all",
     ["==", ["geometry-type"], "LineString"],
-    ["==", ["get", "brunnel"], "bridge"],
+    ["==", ["get", "bridge"], "yes"],
   ],
   layout: {
     "line-cap": "round",

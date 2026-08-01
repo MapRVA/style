@@ -1,13 +1,13 @@
 export const bridgeMinorCase = () => ({
   id: "bridge_minor case",
   type: "line",
-  source: "openmaptiles",
-  "source-layer": "transportation",
+  source: "sourdough",
+  "source-layer": "highways",
   filter: [
     "all",
     ["==", ["geometry-type"], "LineString"],
-    ["==", ["get", "brunnel"], "bridge"],
-    ["==", ["get", "class"], "minor_road"],
+    ["==", ["get", "bridge"], "yes"],
+    ["match", ["get", "highways"], ["unclassified", "residential", "living_street", "road", "service", "residential_link"], true, false],
   ],
   layout: {
     "line-cap": "butt",
@@ -38,16 +38,16 @@ export const bridgeMinorCase = () => ({
 export const bridgeMajorCase = () => ({
   id: "bridge_major case",
   type: "line",
-  source: "openmaptiles",
-  "source-layer": "transportation",
+  source: "sourdough",
+  "source-layer": "highways",
   filter: [
     "all",
     ["==", ["geometry-type"], "LineString"],
-    ["==", ["get", "brunnel"], "bridge"],
+    ["==", ["get", "bridge"], "yes"],
     [
       "match",
-      ["get", "class"],
-      ["primary", "secondary", "tertiary", "trunk"],
+      ["get", "highway"],
+      ["primary", "secondary", "tertiary", "trunk", "primary_link", "secondary_link", "tertiary_link", "trunk_link"],
       true,
       false,
     ],
@@ -81,13 +81,13 @@ export const bridgeMajorCase = () => ({
 export const bridgeMinor = () => ({
   id: "bridge_minor",
   type: "line",
-  source: "openmaptiles",
-  "source-layer": "transportation",
+  source: "sourdough",
+  "source-layer": "highways",
   filter: [
     "all",
     ["==", ["geometry-type"], "LineString"],
-    ["==", ["get", "brunnel"], "bridge"],
-    ["==", ["get", "class"], "minor_road"],
+    ["==", ["get", "bridge"], "yes"],
+    ["match", ["get", "highways"], ["unclassified", "residential", "living_street", "road", "service", "residential_link"], true, false],
   ],
   layout: {
     "line-cap": "round",
@@ -109,16 +109,16 @@ export const bridgeMinor = () => ({
 export const bridgeMajor = () => ({
   id: "bridge_major",
   type: "line",
-  source: "openmaptiles",
-  "source-layer": "transportation",
+  source: "sourdough",
+  "source-layer": "highways",
   filter: [
     "all",
     ["==", ["geometry-type"], "LineString"],
-    ["==", ["get", "brunnel"], "bridge"],
+    ["==", ["get", "bridge"], "yes"],
     [
       "match",
-      ["get", "class"],
-      ["primary", "secondary", "tertiary", "trunk"],
+      ["get", "highway"],
+      ["primary", "secondary", "tertiary", "trunk", "primary_link", "secondary_link", "tertiary_link", "trunk_link"],
       true,
       false,
     ],

@@ -56,12 +56,12 @@ export const roadBridgeArea = () => ({
 export const roadPath = () => ({
   id: "road_path",
   type: "line",
-  source: "openmaptiles",
-  "source-layer": "transportation",
+  source: "sourdough",
+  "source-layer": "highways",
   filter: [
     "all",
     ["==", ["geometry-type"], "LineString"],
-    ["match", ["get", "class"], ["path", "track"], true, false],
+    ["match", ["get", "highway"], ["path", "track", "footway", "cycleway", "steps", "bridleway"], true, false],
   ],
   layout: {
     "line-cap": "square",
@@ -84,13 +84,13 @@ export const roadPath = () => ({
 export const roadMinor = () => ({
   id: "road_minor",
   type: "line",
-  source: "openmaptiles",
-  "source-layer": "transportation",
+  source: "sourdough",
+  "source-layer": "highways",
   minzoom: 13,
   filter: [
     "all",
     ["==", ["geometry-type"], "LineString"],
-    ["match", ["get", "class"], ["minor", "service"], true, false],
+    ["match", ["get", "highways"], ["unclassified", "residential", "living_street", "road", "service", "residential_link"], true, false],
   ],
   layout: {
     "line-cap": "round",
@@ -112,12 +112,12 @@ export const roadMinor = () => ({
 export const roadTrunkPrimary = () => ({
   id: "road_trunk_primary",
   type: "line",
-  source: "openmaptiles",
-  "source-layer": "transportation",
+  source: "sourdough",
+  "source-layer": "highways",
   filter: [
     "all",
     ["==", ["geometry-type"], "LineString"],
-    ["match", ["get", "class"], ["primary", "trunk"], true, false],
+    ["match", ["get", "highway"], ["primary", "trunk", "primary_link", "trunk_link"], true, false],
   ],
   layout: {
     "line-cap": "round",
@@ -139,12 +139,12 @@ export const roadTrunkPrimary = () => ({
 export const roadSecondaryTertiary = () => ({
   id: "road_secondary_tertiary",
   type: "line",
-  source: "openmaptiles",
-  "source-layer": "transportation",
+  source: "sourdough",
+  "source-layer": "highways",
   filter: [
     "all",
     ["==", ["geometry-type"], "LineString"],
-    ["match", ["get", "class"], ["secondary", "tertiary"], true, false],
+    ["match", ["get", "highway"], ["secondary", "tertiary", "secondary_link", "tertiary_link"], true, false],
   ],
   layout: {
     "line-cap": "round",
@@ -166,12 +166,12 @@ export const roadSecondaryTertiary = () => ({
 export const roadMajorMotorway = () => ({
   id: "road_major_motorway",
   type: "line",
-  source: "openmaptiles",
-  "source-layer": "transportation",
+  source: "sourdough",
+  "source-layer": "highways",
   filter: [
     "all",
     ["==", ["geometry-type"], "LineString"],
-    ["==", ["get", "class"], "motorway"],
+    ["match", ["get", "highway"], ["motorway", "motorway_link"], true, false],
   ],
   layout: {
     "line-cap": "round",

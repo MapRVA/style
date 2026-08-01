@@ -1,8 +1,13 @@
 export const building = () => ({
   id: "building",
   type: "fill",
-  source: "openmaptiles",
-  "source-layer": "building",
+  source: "sourdough",
+  "source-layer": "buildings",
+  filter: [
+    "all",
+    ["has", "building"],
+    ["!=", ["get", "building"], "no"],
+  ],
   paint: {
     "fill-antialias": true,
     "fill-color": "rgba(222, 211, 190, 1)",

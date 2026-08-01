@@ -1,12 +1,12 @@
 export const water = () => ({
   id: "water",
   type: "fill",
-  source: "openmaptiles",
+  source: "sourdough",
   "source-layer": "water",
   filter: [
     "all",
     ["==", ["geometry-type"], "Polygon"],
-    ["!=", ["get", "intermittent"], 1],
+    ["!=", ["get", "intermittent"], "yes"],
     ["!=", ["get", "brunnel"], "tunnel"],
   ],
   layout: {
@@ -19,12 +19,12 @@ export const water = () => ({
 export const waterIntermittent = () => ({
   id: "water_intermittent",
   type: "fill",
-  source: "openmaptiles",
+  source: "sourdough",
   "source-layer": "water",
   filter: [
     "all",
     ["==", ["geometry-type"], "Polygon"],
-    ["==", ["get", "intermittent"], 1],
+    ["==", ["get", "intermittent"], "yes"],
   ],
   layout: {
     visibility: "visible",
