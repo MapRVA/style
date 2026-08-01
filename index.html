@@ -1,0 +1,8 @@
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@^6.1.0/dist/maplibre-gl.css" />
+<div id="map" style="height:100%;width:100%"></div>
+<script type="module">
+    import * as maplibregl from 'https://unpkg.com/maplibre-gl@^6.1.0/dist/maplibre-gl.mjs';
+    import style from "./style.js";
+
+    const map = new maplibregl.Map({ container: 'map', style, hash: true });
+</script>

@@ -1,0 +1,12 @@
+{
+  "name": "maptiler-basic",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "style.js",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "keywords": [
+    "maplibre"
+  ]
+}
